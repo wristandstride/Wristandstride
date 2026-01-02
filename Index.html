@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrist & Stride | Performance Wearables</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #ff5e00; /* Electric Orange */
+            --primary-hover: #e04500;
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --text-light: #ffffff;
+            --text-grey: #a0a0a0;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-light);
+            background: transparent;
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-light);
+            color: var(--bg-dark);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1f1f1f 0%, #0a0a0a 100%);
+            padding: 0 20px;
+        }
+
+        .hero-content { max-width: 800px; animation: fadeIn 1.5s ease; }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-grey);
+            margin-bottom: 40px;
+        }
+
+        /* --- FEATURED PRODUCTS --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+        .section-title span { border-bottom: 3px solid var(--primary); }
+
+        .products { padding: 100px 5%; }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Using a placeholder service so images actually load for you */
+        .product-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+
+        .product-info { padding: 20px; }
+        .product-category { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
+        .product-title { font-size: 1.2rem; margin-bottom: 10px; }
+        .product-price { font-size: 1.1rem; color: var(--text-grey); margin-bottom: 20px; display: block; }
+        
+        .add-btn { width: 100%; background: #222; color: white; border: none; padding: 10px; cursor: pointer; transition: 0.2s; }
+        .add-btn:hover { background: var(--primary); }
+
+        /* --- ABOUT / INFO --- */
+        .about {
+            padding: 100px 5%;
+            background-color: #111;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .about-text p { color: var(--text-grey); margin-bottom: 20px; }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .stat h4 { font-size: 2rem; color: var(--primary); }
+        .stat p { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050505;
+            padding: 60px 5%;
+            border-top: 1px solid #222;
+            text-align: center;
+        }
+        
+        .footer-logo { font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; display: block; }
+        .footer-links { margin-bottom: 30px; }
+        .footer-links a { margin: 0 15px; color: var(--text-grey); }
+        .footer-links a:hover { color: var(--primary); }
+        .copyright { color: #444; font-size: 0.8rem; }
+
+        /* --- NOTIFICATION TOAST --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary);
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            bottom: 30px;
+            right: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Wrist <span>&</span> Stride</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu-btn">☰</div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>WHERE PRECISION<br>MEETS PACE.</h1>
+            <p>High-performance straps and accessories for the dedicated runner.</p>
+            <div style="margin-top: 20px;">
+                <a href="#products" class="btn btn-primary">Shop Collection</a>
+                <a href="#about" class="btn btn-outline" style="margin-left: 10px;">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="products" id="products">
+        <h2 class="section-title"><span>New Arrivals</span></h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/222/FFF?text=The+Sprinter+Strap" alt="Watch Strap">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Breathable Silicone</div>
+                    <h3 class="product-title">The Sprinter Loop</h3>
+                    <span class="product-price">$29.00</span>
+                    <button class="add-btn" onclick="addToCart('The Sprinter Loop')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/222/FFF?text=Titanium+Bezel" alt="Watch Bezel">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Protection</div>
+                    <h3 class="product-title">Titanium Impact Bezel</h3>
+                    <span class="product-price">$45.00</span>
+                    <button class="add-btn" onclick="addToCart('Titanium Impact Bezel')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/222/FFF?text=Marathon+Band" alt="Nylon Strap">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Ultra-Light Nylon</div>
+                    <h3 class="product-title">The Marathon Band</h3>
+                    <span class="product-price">$34.00</span>
+                    <button class="add-btn" onclick="addToCart('The Marathon Band')">Add to Cart</button>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img">
+                    <img src="https://placehold.co/400x400/222/FFF?text=Night+Runner" alt="Reflective Strap">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Safety Series</div>
+                    <h3 class="product-title">Night Runner Reflective</h3>
+                    <span class="product-price">$39.00</span>
+                    <button class="add-btn" onclick="addToCart('Night Runner Reflective')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-text">
+            <h2>Engineered for the Long Run</h2>
+            <p>Wrist & Stride was born on the track. We realized that while running shoes advanced every year, the accessories for our tracking devices were stuck in the past. We set out to change that.</p>
+            <p>Our gear is sweat-resistant, ultra-lightweight, and designed to lock in seamlessly with your existing tech.</p>
+            
+            <div class="about-stats">
+                <div class="stat">
+                    <h4>10k+</h4>
+                    <p>Happy Runners</p>
+                </div>
+                <div class="stat">
+                    <h4>50+</h4>
+                    <p>Unique Designs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <span class="footer-logo">WRIST & STRIDE</span>
+        <div class="footer-links">
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">Instagram</a>
+            <a href="#">Contact Support</a>
+        </div>
+        <p class="copyright">&copy; 2024 Wrist & Stride. Designed for motion.</p>
+    </footer>
+
+    <div id="toast">Added to cart!</div>
+
+    <script>
+        // Simple Shopping Cart Simulation
+        function addToCart(productName) {
+            const toast = document.getElementById("toast");
+            toast.innerText = productName + " added to cart!";
+            toast.className = "show";
+            
+            // Remove the class after 3 seconds
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Mobile Menu Toggle (Simplified)
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = '#0a0a0a';
+                navLinks.style.width = '200px';
+                navLinks.style.padding = '20px';
+                navLinks.style.border = '1px solid #333';
+            }
+        });
+    </script>
+
+</body>
+</html>
